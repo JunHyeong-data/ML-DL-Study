@@ -1,6 +1,6 @@
 <h1 align="center">심층신경망 방법론</h1>
 
-<p align="center">딥러닝의 핵심 이론을 82개 주제로 나누고, 수식을 직접 유도하며 정리하는 노트입니다.<br>각 단원은 앞 단원의 한계에서 출발합니다.</p>
+<p align="center">딥러닝의 핵심 이론을 82개 주제로 나누고, 수식을 직접 유도하며 정리하는 노트입니다.
 
 <p align="center"><b>굵은 글씨</b>는 단원별 핵심 주제입니다.</p>
 
@@ -29,7 +29,7 @@
 <code>04</code> Noise 분포 ↔ likelihood ↔ loss<br>
 <code>05</code> Expected loss와 conditional mean<br>
 <code>06</code> <b>Bias–variance decomposition</b><br>
-<code>07</code> Ridge · Lasso<br>
+<code>07</code> Ridge · Lasso와 shrinkage<br>
 <code>08</code> Generative vs discriminative, LDA → logistic regression<br>
 <code>09</code> Linear discriminant의 기하학적 해석<br>
 <code>10</code> Decision theory<br>
@@ -134,7 +134,7 @@
 </td>
 <td width="57%" valign="top">
 <br>
-<code>52</code> Token과 attention coefficient<br>
+<code>52</code> Kernel regression에서 attention coefficient로<br>
 <code>53</code> <b>Query · Key · Value와 scaling</b><br>
 <code>54</code> Multi-head의 표현력<br>
 <code>55</code> <b>Layer 구조, Pre/Post-LN, GPT-2</b><br>
@@ -170,7 +170,7 @@
 </td>
 <td width="57%" valign="top">
 <br>
-<code>68</code> Generative model 개요<br>
+<code>68</code> Generative model 개요와 change of variables<br>
 <code>69</code> <b>GAN의 구조 · BCE · minimax</b><br>
 <code>70</code> <b>Optimal discriminator와 JS divergence</b><br>
 <code>71</code> 학습 불안정과 mode collapse<br>
@@ -187,9 +187,9 @@
 <td width="57%" valign="top">
 <br>
 <code>74</code> Autoencoder 계열<br>
-<code>75</code> Latent variable과 intractable likelihood<br>
+<code>75</code> Latent variable: GMM에서 intractable likelihood까지<br>
 <code>76</code> <b>Jensen's inequality</b><br>
-<code>77</code> <b>ELBO의 두 표현</b><br>
+<code>77</code> <b>ELBO의 두 표현과 EM algorithm</b><br>
 <code>78</code> Amortized inference와 inference gap<br>
 <code>79</code> Reparameterization trick<br>
 <code>80</code> <b>Gaussian KL과 최종 objective</b><br>
@@ -199,4 +199,4 @@
 </tr>
 </table>
 
-**참고** &nbsp;C. M. Bishop, H. Bishop, *Deep Learning: Foundations and Concepts*
+**참고** &nbsp;C. M. Bishop, H. Bishop, *Deep Learning: Foundations and Concepts* · K. P. Murphy, *Probabilistic Machine Learning: An Introduction*
