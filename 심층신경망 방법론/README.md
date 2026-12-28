@@ -1,6 +1,6 @@
 <h1 align="center">심층신경망 방법론</h1>
 
-<p align="center">딥러닝의 핵심 이론을 82개 주제로 나누고, 수식을 직접 유도하며 정리하는 노트입니다.
+<p align="center">딥러닝의 핵심 이론을 82개 주제로 나누고, 수식을 직접 유도하며 정리하는 노트입니다.</p>
 
 <p align="center"><b>굵은 글씨</b>는 단원별 핵심 주제입니다.</p>
 
@@ -13,7 +13,7 @@
 </td>
 <td width="57%" valign="top">
 <br>
-<code>01</code> Gaussian · exponential family<br>
+<code>01</code> <b>Gaussian · exponential family</b><br>
 <code>02</code> <b>Entropy · cross-entropy · KL divergence</b><br>
 <code>03</code> Bayesian inference · kernel · Gaussian process · Bayesian neural network<br>
 </td>
@@ -40,7 +40,7 @@
 <td width="43%" valign="top">
 <h3>🧠 B. Representation learning</h3>
 <p>Linear model은 basis function을 미리 정해 두어야 하는데, 입력 차원이 커지면 필요한 basis function의 수가 급격히 늘어납니다.</p>
-<p>Deep network는 basis function까지 data로 학습해 이 문제를 완화합니다. 이렇게 학습한 representation은 다른 task에도 활용할 수 있습니다.</p>
+<p>실제 data는 대개 낮은 차원의 manifold 근처에 모여 있습니다. Deep network는 그곳에 맞는 basis function을 data로 학습해 이 문제를 완화하고, 이렇게 학습한 representation은 다른 task에도 활용할 수 있습니다.</p>
 </td>
 <td width="57%" valign="top">
 <br>
@@ -92,7 +92,7 @@
 <td width="43%" valign="top">
 <h3>⚖️ E. Regularization</h3>
 <p>Training loss가 낮다고 해서 generalization이 보장되지는 않습니다. 같은 training data를 설명하는 solution이 여러 개 존재하기 때문입니다.</p>
-<p>Regularization은 가능한 solution의 범위를 좁히는 방법입니다. 대표적인 예인 weight decay는 준비에서 다룬 Gaussian prior에 해당합니다.</p>
+<p>Regularization은 inductive bias를 더해 가능한 solution의 범위를 좁히는 방법입니다. 대표적인 예인 weight decay는 준비에서 다룬 Gaussian prior에 해당합니다.</p>
 </td>
 <td width="57%" valign="top">
 <br>
@@ -114,7 +114,7 @@
 </td>
 <td width="57%" valign="top">
 <br>
-<code>42</code> CNN의 원리<br>
+<code>42</code> <b>CNN의 원리</b><br>
 <code>43</code> Saliency와 DeepDream<br>
 <code>44</code> <b>Adversarial attack과 defense</b><br>
 <code>45</code> Sliding window · anchor · NMS<br>
