@@ -1,6 +1,6 @@
 <h1 align="center">심층신경망 방법론</h1>
 
-<p align="center">딥러닝의 핵심 이론을 82개 주제로 나누고, 수식을 직접 유도하며 정리하는 노트입니다.</p>
+<p align="center">딥러닝의 핵심 이론을 82개 주제로 나누고, 수식을 직접 유도하며 정리하는 노트입니다.<br>번호 순서대로 읽으면 앞 주제에서 남은 문제가 다음 주제로 이어집니다.</p>
 
 <p align="center"><b>굵은 글씨</b>는 단원별 핵심 주제입니다.</p>
 
@@ -9,20 +9,20 @@
 <td width="43%" valign="top">
 <h3>🎲 준비. 확률과 정보</h3>
 <p>딥러닝의 학습은 loss를 최소화하는 과정입니다. 먼저 그 loss가 어떻게 정해지는지 다룹니다.</p>
-<p>확률분포를 가정하고 maximum likelihood를 적용하면 squared error와 cross-entropy가 유도되고, 여기에 prior를 더하면 Bayesian inference가 됩니다.</p>
+<p>확률분포를 가정하고 maximum likelihood를 적용하면 squared error와 cross-entropy가 유도됩니다. 이 학습은 data의 분포와 model의 분포 사이의 KL divergence를 줄이는 것과 같습니다. 여기에 prior를 더하면 Bayesian inference가 됩니다.</p>
 </td>
 <td width="57%" valign="top">
 <br>
 <code>01</code> <b>Gaussian · exponential family</b><br>
 <code>02</code> <b>Entropy · cross-entropy · KL divergence</b><br>
-<code>03</code> Bayesian inference · kernel · Gaussian process · Bayesian neural network<br>
+<code>03</code> Bayesian inference · Bayesian neural network · kernel · Gaussian process<br>
 </td>
 </tr>
 <tr>
 <td width="43%" valign="top">
 <h3>📈 A. Regression과 classification</h3>
 <p>Loss를 최소화하면 어떤 예측을 얻는지, 가장 단순한 linear model에서 확인합니다.</p>
-<p>Squared error의 최적 예측은 conditional mean이고, 실제 model의 error는 bias와 variance로 분해됩니다. Classification에서는 decision boundary와 decision theory까지 다룹니다.</p>
+<p>Squared error의 최적 예측은 conditional mean이고, 실제 model의 error는 bias, variance, noise로 분해됩니다. Ridge와 lasso는 bias를 조금 늘리는 대신 variance를 줄입니다. Classification에서는 decision boundary와 decision theory까지 다룹니다.</p>
 </td>
 <td width="57%" valign="top">
 <br>
@@ -40,7 +40,7 @@
 <td width="43%" valign="top">
 <h3>🧠 B. Representation learning</h3>
 <p>Linear model은 basis function을 미리 정해 두어야 하는데, 입력 차원이 커지면 필요한 basis function의 수가 급격히 늘어납니다.</p>
-<p>실제 data는 대개 낮은 차원의 manifold 근처에 모여 있습니다. Deep network는 그곳에 맞는 basis function을 data로 학습해 이 문제를 완화하고, 이렇게 학습한 representation은 다른 task에도 활용할 수 있습니다.</p>
+<p>실제 data는 대개 낮은 차원의 manifold 근처에 모여 있습니다. Deep network는 그곳에 맞는 basis function을 data로 학습해 이 문제를 완화하고, 이렇게 학습한 representation은 다른 task에도 활용할 수 있습니다. Label 대신 data의 짝을 이용하는 contrastive learning과 CLIP도 다룹니다.</p>
 </td>
 <td width="57%" valign="top">
 <br>
@@ -71,7 +71,7 @@
 <td width="43%" valign="top">
 <h3>⛰️ D. Optimization</h3>
 <p>Gradient만으로는 학습이 안정적으로 진행되지 않습니다. Learning rate는 loss의 curvature에 의해 제한되고, network가 깊어지면 vanishing/exploding gradient가 발생합니다.</p>
-<p>Hessian으로 수렴 조건을 분석한 뒤 momentum과 Adam, initialization, normalization, residual connection을 차례로 다룹니다.</p>
+<p>Hessian으로 수렴 조건을 분석한 뒤 momentum과 Adam, initialization, normalization, residual connection을 차례로 다룹니다. 마지막의 flat minima는 다음 단원의 generalization으로 이어집니다.</p>
 </td>
 <td width="57%" valign="top">
 <br>
@@ -130,7 +130,7 @@
 <td width="43%" valign="top">
 <h3>🔀 G. Transformer</h3>
 <p>Convolution은 receptive field가 제한적이고, 입력과 관계없이 같은 weight를 사용합니다.</p>
-<p>Self-attention은 입력에서 계산한 weight로 모든 token을 직접 연결합니다. 대신 위치 정보를 따로 넣어야 하고, 계산량이 token 수의 제곱에 비례합니다.</p>
+<p>Self-attention은 입력에서 계산한 weight로 모든 token을 직접 연결합니다. 대신 위치 정보를 따로 넣어야 하고, 계산량이 token 수의 제곱에 비례합니다. 마지막에는 이 구조로 GPT를 학습하는 과정을 다룹니다.</p>
 </td>
 <td width="57%" valign="top">
 <br>
@@ -148,7 +148,7 @@
 <td width="43%" valign="top">
 <h3>🕸️ H. Graph neural network</h3>
 <p>분자나 social network처럼 연결 관계가 주어진 data에서는 모든 node 쌍의 attention을 계산할 필요가 없습니다.</p>
-<p>GNN은 연결된 이웃끼리만 message를 주고받으며, node의 순서에 영향을 받지 않도록 설계합니다.</p>
+<p>GNN은 연결된 이웃끼리만 message를 주고받으며, node의 순서에 영향을 받지 않도록 설계합니다. Layer를 많이 쌓으면 node끼리 비슷해지는 over-smoothing이 생기므로, 부족한 정보는 다른 data와의 fusion으로 보완합니다.</p>
 </td>
 <td width="57%" valign="top">
 <br>
@@ -166,7 +166,7 @@
 <td width="43%" valign="top">
 <h3>🎭 I. GAN</h3>
 <p>지금까지의 model은 주로 입력이 주어졌을 때의 출력을 학습했습니다. 새로운 data를 생성하려면 data의 분포 자체를 학습해야 하지만, image 같은 고차원 분포는 식으로 나타내기 어렵습니다.</p>
-<p>GAN은 분포를 명시적으로 정의하지 않고, discriminator를 속이도록 generator를 학습시킵니다.</p>
+<p>GAN은 분포를 명시적으로 정의하지 않고, discriminator를 속이도록 generator를 학습시킵니다. Discriminator가 최적이면 이 학습은 JS divergence를 줄이는 것과 같습니다.</p>
 </td>
 <td width="57%" valign="top">
 <br>
@@ -182,7 +182,7 @@
 <td width="43%" valign="top">
 <h3>🎨 J. VAE</h3>
 <p>GAN은 학습이 불안정하고 likelihood를 계산할 수 없습니다.</p>
-<p>VAE는 다시 maximum likelihood에서 출발합니다. 다만 likelihood를 직접 계산할 수 없으므로, 그 lower bound인 ELBO를 최대화합니다.</p>
+<p>VAE는 다시 maximum likelihood에서 출발합니다. 다만 likelihood를 직접 계산할 수 없으므로, 그 lower bound인 ELBO를 최대화합니다. Posterior는 encoder로 근사하고, reparameterization trick으로 encoder까지 gradient를 전달합니다.</p>
 </td>
 <td width="57%" valign="top">
 <br>
@@ -190,8 +190,8 @@
 <code>75</code> Latent variable: GMM에서 intractable likelihood까지<br>
 <code>76</code> <b>Jensen's inequality</b><br>
 <code>77</code> <b>ELBO의 두 표현과 EM algorithm</b><br>
-<code>78</code> Amortized inference와 inference gap<br>
-<code>79</code> Reparameterization trick<br>
+<code>78</code> <b>Amortized inference와 inference gap</b><br>
+<code>79</code> <b>Reparameterization trick</b><br>
 <code>80</code> <b>Gaussian KL과 최종 objective</b><br>
 <code>81</code> <b>VAE의 전체 학습 과정과 generation</b><br>
 <code>82</code> Class imbalance와 prior<br>
@@ -199,4 +199,5 @@
 </tr>
 </table>
 
-**참고** &nbsp;C. M. Bishop, H. Bishop, *Deep Learning: Foundations and Concepts* · K. P. Murphy, *Probabilistic Machine Learning: An Introduction*
+**참고** &nbsp;기호는 Bishop 교재를 따릅니다.<br>
+C. M. Bishop, H. Bishop, *Deep Learning: Foundations and Concepts* · K. P. Murphy, *Probabilistic Machine Learning: An Introduction*
